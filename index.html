@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#4EC0CA">
+    <meta name="description" content="Flappy Bird — simple addictive game. Tap to fly!">
+    <title>Flappy Bird</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐦</text></svg>">
+</head>
+<body>
+    <canvas id="gameCanvas"></canvas>
+    <div id="ui-overlay">
+        <div id="start-screen" class="screen active">
+            <h1 class="game-title">Flappy Bird</h1>
+            <p class="subtitle">Tap or Press Space to Play</p>
+            <div id="start-bird-preview"></div>
+        </div>
+        <div id="gameover-screen" class="screen">
+            <h2 class="gameover-title">Game Over</h2>
+            <div class="score-panel">
+                <div class="medal-container" id="medal-container"></div>
+                <div class="score-details">
+                    <div class="score-row">
+                        <span>Score</span>
+                        <span id="final-score">0</span>
+                    </div>
+                    <div class="score-row">
+                        <span>Best</span>
+                        <span id="best-score">0</span>
+                    </div>
+                </div>
+            </div>
+            <div id="leaderboard">
+                <h3>Top 5</h3>
+                <ol id="leaderboard-list"></ol>
+            </div>
+            <button id="retry-btn" class="game-btn">Retry</button>
+        </div>
+    </div>
+    <button id="mute-btn" aria-label="Toggle sound">
+        <span id="mute-icon">🔊</span>
+    </button>
+
+    <script src="js/storage.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/bird.js"></script>
+    <script src="js/pipes.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
